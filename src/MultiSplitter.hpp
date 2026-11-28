@@ -1,5 +1,5 @@
 /* Reverse Engineer's Hex Editor
- * Copyright (C) 2025 Daniel Collins <solemnwarning@solemnwarning.net>
+ * Copyright (C) 2025-2026 Daniel Collins <solemnwarning@solemnwarning.net>
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License version 2 as published by
@@ -20,6 +20,7 @@
 
 #include <memory>
 #include <vector>
+#include <wx/containr.h>
 #include <wx/window.h>
 
 #include "util.hpp"
@@ -31,7 +32,7 @@ namespace REHex
 	/**
 	* @brief A splitter window, like wxSplitterWindow with more features.
 	*/
-	class MultiSplitter: public wxWindow
+	class MultiSplitter: public wxNavigationEnabled<wxWindow>
 	{
 		public:
 			/**

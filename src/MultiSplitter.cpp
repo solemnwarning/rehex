@@ -1,5 +1,5 @@
 /* Reverse Engineer's Hex Editor
- * Copyright (C) 2025 Daniel Collins <solemnwarning@solemnwarning.net>
+ * Copyright (C) 2025-2026 Daniel Collins <solemnwarning@solemnwarning.net>
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License version 2 as published by
@@ -39,9 +39,11 @@ BEGIN_EVENT_TABLE(REHex::MultiSplitter, wxWindow)
 END_EVENT_TABLE()
 
 REHex::MultiSplitter::MultiSplitter(wxWindow *parent):
-	wxWindow(parent, wxID_ANY),
 	m_sash_size(GetDefaultSashSize()),
-	m_resizing(false) {}
+	m_resizing(false)
+{
+	Create(parent, wxID_ANY, wxDefaultPosition, wxDefaultSize, wxTAB_TRAVERSAL);
+}
 
 REHex::MultiSplitter::~MultiSplitter()
 {

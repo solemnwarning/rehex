@@ -146,6 +146,8 @@ void REHex::ToolDock::AddMainPanel(wxWindow *main_panel)
 	SetWindowDragBorder(m_top_notebook, 10);
 	SetWindowDragBorder(m_bottom_notebook, 10);
 #endif
+	
+	m_main_panel->MoveBeforeInTabOrder(m_left_notebook);
 }
 
 void REHex::ToolDock::DestroyTool(ToolPanel *tool)

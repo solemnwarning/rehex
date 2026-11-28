@@ -89,7 +89,9 @@ REHex::DocumentCtrl::DocumentCtrl(wxWindow *parent, SharedDocumentPointer &doc, 
 	selection_begin(BitOffset::INVALID),
 	selection_end(BitOffset::INVALID),
 	redraw_cursor_timer(this, ID_REDRAW_CURSOR),
-	mouse_select_timer(this, ID_SELECT_TIMER)
+	mouse_select_timer(this, ID_SELECT_TIMER),
+	m_pre_control(NULL),
+	m_post_control(NULL)
 {
 	wxGetApp().settings->Bind(PRIMARY_FONT_CHANGED, &REHex::DocumentCtrl::OnFontChanged, this);
 	
@@ -133,6 +135,30 @@ REHex::DocumentCtrl::DocumentCtrl(wxWindow *parent, SharedDocumentPointer &doc, 
 	#endif
 	
 	SetMinClientSize(wxSize(hex_font_cache->fixed_string_width(10), (hex_font_cache->fixed_char_height() * 20)));
+	
+	/* Set up sibling controls before/after this DocumentCtrl in the tab navigation order.
+	 *
+	 * The sibling controls are positioned left and up from our container, (hopefully) ensuring
+	 * they aren't visible. They are hidden when this control has focus to exclude them from being
+	 * navigated to from this control using tab, but they can be navigated to from other controls
+	 * and then we take the focus and select the appropriate cursor state depending which one was
+	 * focused.
+	*/
+	
+	m_pre_control.reset(new wxWindow(parent, wxID_ANY, wxPoint(-10, -10), wxSize(1, 1)));
+	m_post_control.reset(new wxWindow(parent, wxID_ANY, wxPoint(-10, -10), wxSize(1, 1)));
+	
+	MoveAfterInTabOrder(m_pre_control);
+	MoveBeforeInTabOrder(m_post_control);
+	
+	if(HasFocus())
+	{
+		m_pre_control->Hide();
+		m_post_control->Hide();
+	}
+	
+	m_pre_control .auto_cleanup_bind(wxEVT_SET_FOCUS, &REHex::DocumentCtrl::OnPreControlFocus,  this);
+	m_post_control.auto_cleanup_bind(wxEVT_SET_FOCUS, &REHex::DocumentCtrl::OnPostControlFocus, this);
 }
 
 REHex::DocumentCtrl::~DocumentCtrl()
@@ -2301,13 +2327,91 @@ void REHex::DocumentCtrl::OnFocus(wxFocusEvent& event)
 		{
 			redraw_cursor_timer.Start(caret_on_time, wxTIMER_ONE_SHOT);
 		}
+		
+		if(m_pre_control)
+		{
+			m_pre_control->Hide();
+		}
+		
+		if(m_post_control)
+		{
+			m_post_control->Hide();
+		}
 	}
 	else if(event.GetEventType() == wxEVT_KILL_FOCUS)
 	{
 		redraw_cursor_timer.Stop();
+		
+		if(m_pre_control)
+		{
+			m_pre_control->Show();
+		}
+		
+		if(m_post_control)
+		{
+			m_post_control->Show();
+		}
 	}
 	
 	Refresh();
+}
+
+void REHex::DocumentCtrl::OnPreControlFocus(wxFocusEvent &event)
+{
+	BitOffset cursor_pos = get_cursor_position();
+	
+	GenericDataRegion *cur_region = data_region_by_offset(cursor_pos);
+	assert(cur_region != NULL);
+	
+	if(cur_region != NULL)
+	{
+		DocumentCtrl::GenericDataRegion::ScreenArea valid_areas = cur_region->screen_areas_at_offset(cursor_pos, this);
+		assert((valid_areas & (DocumentCtrl::GenericDataRegion::SA_HEX | DocumentCtrl::GenericDataRegion::SA_ASCII | DocumentCtrl::GenericDataRegion::SA_SPECIAL)) != 0);
+		
+		if((valid_areas & DocumentCtrl::GenericDataRegion::SA_HEX) != 0)
+		{
+			_set_cursor_position(cursor_pos, Document::CSTATE_HEX);
+		}
+		else if((valid_areas & DocumentCtrl::GenericDataRegion::SA_SPECIAL) != 0)
+		{
+			_set_cursor_position(cursor_pos, Document::CSTATE_SPECIAL);
+		}
+		else if((valid_areas & DocumentCtrl::GenericDataRegion::SA_ASCII) != 0)
+		{
+			_set_cursor_position(cursor_pos, Document::CSTATE_ASCII);
+		}
+	}
+	
+	SetFocus();
+}
+
+void REHex::DocumentCtrl::OnPostControlFocus(wxFocusEvent &event)
+{
+	BitOffset cursor_pos = get_cursor_position();
+	
+	GenericDataRegion *cur_region = data_region_by_offset(cursor_pos);
+	assert(cur_region != NULL);
+	
+	if(cur_region != NULL)
+	{
+		DocumentCtrl::GenericDataRegion::ScreenArea valid_areas = cur_region->screen_areas_at_offset(cursor_pos, this);
+		assert((valid_areas & (DocumentCtrl::GenericDataRegion::SA_HEX | DocumentCtrl::GenericDataRegion::SA_ASCII | DocumentCtrl::GenericDataRegion::SA_SPECIAL)) != 0);
+		
+		if((valid_areas & DocumentCtrl::GenericDataRegion::SA_ASCII) != 0)
+		{
+			_set_cursor_position(cursor_pos, Document::CSTATE_ASCII);
+		}
+		else if((valid_areas & DocumentCtrl::GenericDataRegion::SA_SPECIAL) != 0)
+		{
+			_set_cursor_position(cursor_pos, Document::CSTATE_SPECIAL);
+		}
+		else if((valid_areas & DocumentCtrl::GenericDataRegion::SA_HEX) != 0)
+		{
+			_set_cursor_position(cursor_pos, Document::CSTATE_HEX);
+		}
+	}
+	
+	SetFocus();
 }
 
 std::vector<REHex::DocumentCtrl::GenericDataRegion*>::iterator REHex::DocumentCtrl::_data_region_by_offset(BitOffset offset)

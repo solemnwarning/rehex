@@ -40,6 +40,7 @@
 #include "LRUCache.hpp"
 #include "NestedOffsetLengthMap.hpp"
 #include "Palette.hpp"
+#include "SafeWindowPointer.hpp"
 #include "SharedDocumentPointer.hpp"
 #include "util.hpp"
 
@@ -803,6 +804,12 @@ namespace REHex {
 			void restore_scroll_position();
 			
 			void linked_scroll_visit_others(const std::function<void(DocumentCtrl*)> &func);
+			
+			SafeWindowPointer<wxWindow> m_pre_control;   /**< Sibling control before this DocumentCtrl in the tab navigation order. */
+			SafeWindowPointer<wxWindow> m_post_control;  /**< Sibling control after this DocumentCtrl in the tab navigation order. */
+			
+			void OnPreControlFocus(wxFocusEvent &event);
+			void OnPostControlFocus(wxFocusEvent &event);
 			
 		public:
 			static std::list<wxString> wrap_text(const wxString &text, unsigned int cols);

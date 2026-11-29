@@ -1,6 +1,6 @@
 Version TBC
 
- * Add options for controlling how changes bytes are displayed (#283).
+ * Add options for controlling how changed bytes are displayed (#283).
 
  * Add SetDataType() template function (#270).
 
@@ -15,11 +15,15 @@ Version TBC
 
  * Close all windows when the "Exit" command is selected.
 
+ * Fix compilation error from when using Capstone 6.0 (#288).
+
  * Improve display of selection length in status bar and allow toggling
    offset/length base or insert/overwrite by clicking appropriate area
    of status bar (#289).
 
  * Display annotated data types when comparing files (#161).
+
+ * Fix tab key navigation (#291).
 
 Version 0.64.0 (2026-04-03):
 

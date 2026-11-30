@@ -19,38 +19,38 @@ _rehex_botan_url="https://botan.randombit.net/releases/Botan-${_rehex_botan_vers
 _rehex_botan_sha256="5a3a88ef6433e97bcab0efa1ed60c6197e4ada9d9d30bc1c47437bf89b97f276"
 _rehex_botan_build_ident="${_rehex_botan_version}-2"
 
-_rehex_capstone_version="5.0.6"
+_rehex_capstone_version="5.0.9"
 _rehex_capstone_url="https://github.com/capstone-engine/capstone/releases/download/${_rehex_capstone_version}/capstone-${_rehex_capstone_version}.tar.xz"
-_rehex_capstone_sha256="98773eea590f19355fa7e41157109eaad9771d771f426f276b06eaed40d1e47d"
+_rehex_capstone_sha256="1b70351879f6998998ebcbe09bd5f3c5e27127e985af14722cbe52c11c35178e"
 _rehex_capstone_build_ident="${_rehex_capstone_version}-1"
 
-_rehex_jansson_version="2.14"
+_rehex_jansson_version="2.15.1"
 _rehex_jansson_url="https://github.com/akheron/jansson/releases/download/v${_rehex_jansson_version}/jansson-${_rehex_jansson_version}.tar.gz"
-_rehex_jansson_sha256="5798d010e41cf8d76b66236cfb2f2543c8d082181d16bc3085ab49538d4b9929"
-_rehex_jansson_build_ident="${_rehex_jansson_version}-2"
+_rehex_jansson_sha256="0c7114dc0b2d22a670724a1f95922029d7077c19dbf79a584cb8084d2f267f2f"
+_rehex_jansson_build_ident="${_rehex_jansson_version}-1"
 
-_rehex_libiconv_version="1.18"
+_rehex_libiconv_version="1.19.1"
 _rehex_libiconv_url="https://ftp.gnu.org/pub/gnu/libiconv/libiconv-${_rehex_libiconv_version}.tar.gz"
-_rehex_libiconv_sha256="3b08f5f4f9b4eb82f151a7040bfd6fe6c6fb922efe4b1659c66ea933276965e8"
+_rehex_libiconv_sha256="9a06844846d664d7122161700c10a64480d7c7bcead3091925a785b38c91edab"
 _rehex_libiconv_build_ident="${_rehex_libiconv_version}-1"
 
-_rehex_libunistring_version="1.3"
+_rehex_libunistring_version="1.5"
 _rehex_libunistring_url="https://ftp.gnu.org/gnu/libunistring/libunistring-${_rehex_libunistring_version}.tar.gz"
-_rehex_libunistring_sha256="8ea8ccf86c09dd801c8cac19878e804e54f707cf69884371130d20bde68386b7"
+_rehex_libunistring_sha256="5b0ecd46cbf225375f20ab4056197e66a7ac590e2684c069af407ae3383c9d81"
 _rehex_libunistring_build_ident="${_rehex_libunistring_version}-1"
 
-_rehex_lua_version="5.3.6"
+_rehex_lua_version="5.5.1"
 _rehex_lua_url="https://www.lua.org/ftp/lua-${_rehex_lua_version}.tar.gz"
-_rehex_lua_sha256="fc5fd69bb8736323f026672b1b7235da613d7177e72558893a0bdcd320466d60"
-_rehex_lua_build_ident="${_rehex_lua_version}-7"
+_rehex_lua_sha256="1c4b4068d67061f2a2231ad2b5422e77acea1487ea9890f6320af614f4373dce"
+_rehex_lua_build_ident="${_rehex_lua_version}-1"
 
-_rehex_luarocks_version="3.8.0"
+_rehex_luarocks_version="3.13.0"
 _rehex_luarocks_url="https://luarocks.org/releases/luarocks-${_rehex_luarocks_version}.tar.gz"
-_rehex_luarocks_sha256="56ab9b90f5acbc42eb7a94cf482e6c058a63e8a1effdf572b8b2a6323a06d923"
+_rehex_luarocks_sha256="245bf6ec560c042cb8948e3d661189292587c5949104677f1eecddc54dbe7e37"
 
-_rehex_wxwidgets_version="3.2.10"
+_rehex_wxwidgets_version="3.2.12"
 _rehex_wxwidgets_url="https://github.com/wxWidgets/wxWidgets/releases/download/v${_rehex_wxwidgets_version}/wxWidgets-${_rehex_wxwidgets_version}.tar.bz2"
-_rehex_wxwidgets_sha256="d66e929569947a4a5920699539089a9bda83a93e5f4917fb313a61f0c344b896"
+_rehex_wxwidgets_sha256="a62719bb5e1dcc41c1a6fc1eecd499c7ee8521f70402c7b1bb3342a1e16344e0"
 _rehex_wxwidgets_build_ident="${_rehex_wxwidgets_version}-1"
 
 _rehex_cpanm_version="1.7044"
@@ -259,7 +259,11 @@ EOF
 		fi
 	)
 
-	[ $? -ne 0 ] && _rehex_ok=0
+	if [ $? -ne 0 ]
+	then
+		rm -rf "$_rehex_botan_target_dir"
+		_rehex_ok=0
+	fi
 fi
 
 if [ "$_rehex_ok" = 1 ] && [ ! -e "$_rehex_capstone_target_dir" ]
@@ -294,7 +298,11 @@ then
 			make install
 	)
 	
-	[ $? -ne 0 ] && _rehex_ok=0
+	if [ $? -ne 0 ]
+	then
+		rm -rf "$_rehex_capstone_target_dir"
+		_rehex_ok=0
+	fi
 fi
 
 if [ "$_rehex_ok" = 1 ] && [ ! -e "$_rehex_jansson_target_dir" ]
@@ -332,7 +340,11 @@ then
 		make -j$(sysctl -n hw.logicalcpu) install
 	)
 	
-	[ $? -ne 0 ] && _rehex_ok=0
+	if [ $? -ne 0 ]
+	then
+		rm -rf "$_rehex_jansson_target_dir"
+		_rehex_ok=0
+	fi
 fi
 
 if [ "$_rehex_ok" = 1 ] && [ ! -e "$_rehex_libiconv_target_dir" ]
@@ -370,7 +382,11 @@ then
 		make -j$(sysctl -n hw.logicalcpu) install
 	)
 
-	[ $? -ne 0 ] && _rehex_ok=0
+	if [ $? -ne 0 ]
+	then
+		rm -rf "$_rehex_libiconv_target_dir"
+		_rehex_ok=0
+	fi
 fi
 
 if [ "$_rehex_ok" = 1 ] && [ ! -e "$_rehex_libunistring_target_dir" ]
@@ -397,293 +413,6 @@ then
 		tar -xf "${_rehex_libunistring_tar}" -C "libunistring-${_rehex_libunistring_build_ident}${_rehex_arch_suffix}"
 		cd "libunistring-${_rehex_libunistring_build_ident}${_rehex_arch_suffix}/libunistring-${_rehex_libunistring_version}"
 		
-		# https://savannah.gnu.org/bugs/?67007
-		# https://git.savannah.gnu.org/gitweb/?p=gnulib.git;a=commit;h=b49212bd6ce6182d95af45d490d4de9f84bcc223
-		patch -p0 <<'EOF'
-diff -ru tests/test-c32isalnum.c tests/test-c32isalnum.c
---- tests/test-c32isalnum.c	2024-06-07 19:47:34.000000000 +0100
-+++ tests/test-c32isalnum.c	2025-04-19 23:48:15.929364851 +0100
-@@ -222,7 +222,7 @@
-           /* U+00D7 MULTIPLICATION SIGN */
-           is = for_character ("\241\301", 2);
-           ASSERT (is == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+00D8 LATIN CAPITAL LETTER O WITH STROKE */
-           is = for_character ("\201\060\211\061", 4);
-           ASSERT (is != 0);
-diff -ru tests/test-c32isalpha.c tests/test-c32isalpha.c
---- tests/test-c32isalpha.c	2024-09-12 00:03:55.000000000 +0100
-+++ tests/test-c32isalpha.c	2025-04-19 23:48:59.633234499 +0100
-@@ -220,7 +220,7 @@
-           /* U+00D7 MULTIPLICATION SIGN */
-           is = for_character ("\241\301", 2);
-           ASSERT (is == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+00D8 LATIN CAPITAL LETTER O WITH STROKE */
-           is = for_character ("\201\060\211\061", 4);
-           ASSERT (is != 0);
-diff -ru tests/test-c32isgraph.c tests/test-c32isgraph.c
---- tests/test-c32isgraph.c	2024-09-12 00:03:55.000000000 +0100
-+++ tests/test-c32isgraph.c	2025-04-19 23:49:55.305068441 +0100
-@@ -124,7 +124,7 @@
-           is = for_character ("\240", 1);
-           ASSERT (is != 0);
-         #endif
--        #if !(defined __FreeBSD__ || defined __DragonFly__)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__)
-           /* U+00B8 CEDILLA */
-           is = for_character ("\270", 1);
-           ASSERT (is != 0);
-@@ -209,7 +209,7 @@
-           is = for_character ("\201\060\204\062", 4);
-           ASSERT (is != 0);
-         #endif
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+00B8 CEDILLA */
-           is = for_character ("\201\060\206\060", 4);
-           ASSERT (is != 0);
-diff -ru tests/test-c32islower.c tests/test-c32islower.c
---- tests/test-c32islower.c	2024-09-12 00:03:55.000000000 +0100
-+++ tests/test-c32islower.c	2025-04-19 23:59:49.259296282 +0100
-@@ -285,7 +285,7 @@
-           /* U+00C9 LATIN CAPITAL LETTER E WITH ACUTE */
-           is = for_character ("\201\060\207\067", 4);
-           ASSERT (is == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+00DF LATIN SMALL LETTER SHARP S */
-           is = for_character ("\201\060\211\070", 4);
-           ASSERT (is != 0);
-@@ -295,7 +295,7 @@
-           is = for_character ("\250\246", 2);
-           ASSERT (is != 0);
-         #endif
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+00FF LATIN SMALL LETTER Y WITH DIAERESIS */
-           is = for_character ("\201\060\213\067", 4);
-           ASSERT (is != 0);
-@@ -303,7 +303,7 @@
-           /* U+0141 LATIN CAPITAL LETTER L WITH STROKE */
-           is = for_character ("\201\060\221\071", 4);
-           ASSERT (is == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+0142 LATIN SMALL LETTER L WITH STROKE */
-           is = for_character ("\201\060\222\060", 4);
-           ASSERT (is != 0);
-@@ -311,7 +311,7 @@
-           /* U+0429 CYRILLIC CAPITAL LETTER SHCHA */
-           is = for_character ("\247\273", 2);
-           ASSERT (is == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__)
-           /* U+0449 CYRILLIC SMALL LETTER SHCHA */
-           is = for_character ("\247\353", 2);
-           ASSERT (is != 0);
-diff -ru tests/test-c32isprint.c tests/test-c32isprint.c
---- tests/test-c32isprint.c	2024-09-12 00:03:55.000000000 +0100
-+++ tests/test-c32isprint.c	2025-04-20 00:01:12.707047261 +0100
-@@ -118,12 +118,12 @@
-           /* U+007F <control> */
-           is = for_character ("\177", 1);
-           ASSERT (is == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sgi || (defined _WIN32 && !defined __CYGWIN__))
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sgi || (defined _WIN32 && !defined __CYGWIN__))
-           /* U+00A0 NO-BREAK SPACE */
-           is = for_character ("\240", 1);
-           ASSERT (is != 0);
-         #endif
--        #if !(defined __FreeBSD__ || defined __DragonFly__)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__)
-           /* U+00B8 CEDILLA */
-           is = for_character ("\270", 1);
-           ASSERT (is != 0);
-@@ -207,7 +207,7 @@
-           /* U+007F <control> */
-           is = for_character ("\177", 1);
-           ASSERT (is == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+00A0 NO-BREAK SPACE */
-           is = for_character ("\201\060\204\062", 4);
-           ASSERT (is != 0);
-@@ -223,7 +223,7 @@
-           is = for_character ("\201\066\247\061", 4);
-           ASSERT (is == 0);
-         #endif
--        #if !(defined __FreeBSD__ || defined __DragonFly__)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__)
-           /* U+3000 IDEOGRAPHIC SPACE */
-           is = for_character ("\241\241", 2);
-           ASSERT (is != 0);
-diff -ru tests/test-c32ispunct.c tests/test-c32ispunct.c
---- tests/test-c32ispunct.c	2024-09-12 00:03:55.000000000 +0100
-+++ tests/test-c32ispunct.c	2025-04-20 00:04:02.230541354 +0100
-@@ -150,12 +150,12 @@
-       case '1':
-         /* Locale encoding is ISO-8859-1 or ISO-8859-15.  */
-         {
--        #if !(defined __FreeBSD__ || defined __DragonFly__)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__)
-           /* U+00BF INVERTED QUESTION MARK */
-           is = for_character ("\277", 1);
-           ASSERT (is != 0);
-         #endif
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+00D7 MULTIPLICATION SIGN */
-           is = for_character ("\327", 1);
-           ASSERT (is != 0);
-@@ -177,7 +177,7 @@
-           is = for_character ("\217\242\304", 3);
-           ASSERT (is != 0);
-         #endif
--        #if !(defined __FreeBSD__ || defined __DragonFly__)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__)
-           /* U+00D7 MULTIPLICATION SIGN */
-           is = for_character ("\241\337", 2);
-           ASSERT (is != 0);
-@@ -216,7 +216,7 @@
-           /* U+00BF INVERTED QUESTION MARK */
-           is = for_character ("\302\277", 2);
-           ASSERT (is != 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+00D7 MULTIPLICATION SIGN */
-           is = for_character ("\303\227", 2);
-           ASSERT (is != 0);
-@@ -233,7 +233,7 @@
-           /* U+05F3 HEBREW PUNCTUATION GERESH */
-           is = for_character ("\327\263", 2);
-           ASSERT (is != 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun || (defined _WIN32 && !defined __CYGWIN__))
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun || (defined _WIN32 && !defined __CYGWIN__))
-           /* U+2192 RIGHTWARDS ARROW */
-           is = for_character ("\342\206\222", 3);
-           ASSERT (is != 0);
-@@ -250,7 +250,7 @@
-           /* U+10330 GOTHIC LETTER AHSA */
-           is = for_character ("\360\220\214\260", 4);
-           ASSERT (is == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+1D100 MUSICAL SYMBOL SINGLE BARLINE */
-           is = for_character ("\360\235\204\200", 4);
-           ASSERT (is != 0);
-@@ -272,12 +272,12 @@
-         return 77;
-         #endif
-         {
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+00BF INVERTED QUESTION MARK */
-           is = for_character ("\201\060\206\067", 4);
-           ASSERT (is != 0);
-         #endif
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+00D7 MULTIPLICATION SIGN */
-           is = for_character ("\241\301", 2);
-           ASSERT (is != 0);
-@@ -291,12 +291,12 @@
-           /* U+0141 LATIN CAPITAL LETTER L WITH STROKE */
-           is = for_character ("\201\060\221\071", 4);
-           ASSERT (is == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+05F3 HEBREW PUNCTUATION GERESH */
-           is = for_character ("\201\060\374\067", 4);
-           ASSERT (is != 0);
-         #endif
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+2192 RIGHTWARDS ARROW */
-           is = for_character ("\241\372", 2);
-           ASSERT (is != 0);
-diff -ru tests/test-c32isspace.c tests/test-c32isspace.c
---- tests/test-c32isspace.c	2024-06-07 19:47:34.000000000 +0100
-+++ tests/test-c32isspace.c	2025-04-20 00:04:38.958431743 +0100
-@@ -175,12 +175,12 @@
-           /* U+00B7 MIDDLE DOT */
-           is = for_character ("\241\244", 2);
-           ASSERT (is == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+2002 EN SPACE */
-           is = for_character ("\201\066\243\070", 4);
-           ASSERT (is != 0);
-         #endif
--        #if !(defined __FreeBSD__ || defined __DragonFly__)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__)
-           /* U+3000 IDEOGRAPHIC SPACE */
-           is = for_character ("\241\241", 2);
-           ASSERT (is != 0);
-diff -ru tests/test-c32isupper.c tests/test-c32isupper.c
---- tests/test-c32isupper.c	2024-06-07 19:47:34.000000000 +0100
-+++ tests/test-c32isupper.c	2025-04-20 00:06:07.022168925 +0100
-@@ -272,7 +272,7 @@
-           /* U+00B5 MICRO SIGN */
-           is = for_character ("\201\060\205\070", 4);
-           ASSERT (is == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+00C9 LATIN CAPITAL LETTER E WITH ACUTE */
-           is = for_character ("\201\060\207\067", 4);
-           ASSERT (is != 0);
-@@ -286,7 +286,7 @@
-           /* U+00FF LATIN SMALL LETTER Y WITH DIAERESIS */
-           is = for_character ("\201\060\213\067", 4);
-           ASSERT (is == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+0141 LATIN CAPITAL LETTER L WITH STROKE */
-           is = for_character ("\201\060\221\071", 4);
-           ASSERT (is != 0);
-@@ -294,7 +294,7 @@
-           /* U+0142 LATIN SMALL LETTER L WITH STROKE */
-           is = for_character ("\201\060\222\060", 4);
-           ASSERT (is == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__)
-           /* U+0429 CYRILLIC CAPITAL LETTER SHCHA */
-           is = for_character ("\247\273", 2);
-           ASSERT (is != 0);
-diff -ru tests/test-c32tolower.c tests/test-c32tolower.c
---- tests/test-c32tolower.c	2024-09-12 00:03:55.000000000 +0100
-+++ tests/test-c32tolower.c	2025-04-20 00:06:55.310024815 +0100
-@@ -349,7 +349,7 @@
-           mb = for_character ("\201\060\205\070", 4);
-           ASSERT (mb.nbytes == 4);
-           ASSERT (memcmp (mb.buf, "\201\060\205\070", 4) == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+00C9 LATIN CAPITAL LETTER E WITH ACUTE */
-           mb = for_character ("\201\060\207\067", 4);
-           ASSERT (mb.nbytes == 2);
-@@ -367,7 +367,7 @@
-           mb = for_character ("\201\060\213\067", 4);
-           ASSERT (mb.nbytes == 4);
-           ASSERT (memcmp (mb.buf, "\201\060\213\067", 4) == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__ || defined __sun)
-           /* U+0141 LATIN CAPITAL LETTER L WITH STROKE */
-           mb = for_character ("\201\060\221\071", 4);
-           ASSERT (mb.nbytes == 4);
-@@ -377,7 +377,7 @@
-           mb = for_character ("\201\060\222\060", 4);
-           ASSERT (mb.nbytes == 4);
-           ASSERT (memcmp (mb.buf, "\201\060\222\060", 4) == 0);
--        #if !(defined __FreeBSD__ || defined __DragonFly__)
-+        #if !((defined __APPLE__ && defined __MACH__) || defined __FreeBSD__ || defined __DragonFly__)
-           /* U+0429 CYRILLIC CAPITAL LETTER SHCHA */
-           mb = for_character ("\247\273", 2);
-           ASSERT (mb.nbytes == 2);
-EOF
-		
 		./configure \
 			--prefix="${_rehex_libunistring_target_dir}" \
 			--with-libiconv-prefix="${_rehex_libiconv_target_dir}" \
@@ -696,7 +425,11 @@ EOF
 		make -j$(sysctl -n hw.logicalcpu) install
 	)
 	
-	[ $? -ne 0 ] && _rehex_ok=0
+	if [ $? -ne 0 ]
+	then
+		rm -rf "$_rehex_libunistring_target_dir"
+		_rehex_ok=0
+	fi
 fi
 
 if [ "$_rehex_ok" = 1 ] && [ ! -e "$_rehex_lua_target_dir" ]
@@ -761,7 +494,11 @@ then
 			install busted
 	)
 	
-	[ $? -ne 0 ] && _rehex_ok=0
+	if [ $? -ne 0 ]
+	then
+		rm -rf "$_rehex_lua_target_dir"
+		_rehex_ok=0
+	fi
 fi
 
 if [ "$_rehex_ok" = 1 ] && [ ! -e "$_rehex_wxwidgets_target_dir" ]
@@ -2515,7 +2252,11 @@ EOF
 		make -j$(sysctl -n hw.logicalcpu) install
 	)
 	
-	[ $? -ne 0 ] && _rehex_ok=0
+	if [ $? -ne 0 ]
+	then
+		rm -rf "$_rehex_wxwidgets_target_dir"
+		_rehex_ok=0
+	fi
 fi
 
 if [ "$_rehex_ok" = 1 ] && [ ! -e "$_rehex_perl_libs_target_dir" ]
@@ -2552,7 +2293,11 @@ then
 		perl "$CPANM" -l "$_rehex_perl_libs_target_dir" Template
 	)
 	
-	[ $? -ne 0 ] && _rehex_ok=0
+	if [ $? -ne 0 ]
+	then
+		rm -rf "$_rehex_perl_libs_target_dir"
+		_rehex_ok=0
+	fi
 fi
 
 if [ "$_rehex_ok" = 1 ]

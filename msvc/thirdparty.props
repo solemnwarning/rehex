@@ -48,7 +48,7 @@
       <AdditionalDependencies>nanosvg.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalDependencies>nanosvgrast.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalDependencies>tiff$(wxDebugSuffix).lib;%(AdditionalDependencies)</AdditionalDependencies>
-      <AdditionalDependencies>zlib$(wxDebugSuffix).lib;%(AdditionalDependencies)</AdditionalDependencies>
+      <AdditionalDependencies>libzs$(wxDebugSuffix).lib;%(AdditionalDependencies)</AdditionalDependencies>
       <!-- Windows dependencies for wxWidgets -->
       <AdditionalDependencies>comctl32.lib;%(AdditionalDependencies)</AdditionalDependencies>
       <AdditionalDependencies>rpcrt4.lib;%(AdditionalDependencies)</AdditionalDependencies>

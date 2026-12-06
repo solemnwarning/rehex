@@ -1,4 +1,4 @@
-%define base_version 0.64.0
+%define base_version 0.65.0
 %define tilde_dist %(echo %{?dist} | tr '.' '~')
 
 Name:     rehex

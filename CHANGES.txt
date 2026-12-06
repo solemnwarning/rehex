@@ -4,6 +4,8 @@ Version TBC
 
  * Add SetDataType() template function (#270).
 
+ * Fix DPI scaling of text in main view (#284).
+
  * Save application state at session end and restore when application
    is next started.
 

@@ -34,7 +34,7 @@ BEGIN
 		VALUE "FileDescription",  "Reverse Engineers' Hex Editor"
 		VALUE "FileVersion",      SHORT_VERSION
 		VALUE "InternalName",     "rehex"
-		VALUE "LegalCopyright",   "(C) 2017-2025 Daniel Collins"
+		VALUE "LegalCopyright",   "(C) 2017-2026 Daniel Collins"
 		VALUE "OriginalFilename", "rehex.exe"
 		VALUE "ProductName",      "Reverse Engineers' Hex Editor"
 		VALUE "ProductVersion",   SHORT_VERSION

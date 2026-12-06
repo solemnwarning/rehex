@@ -1,5 +1,5 @@
 ; Reverse Engineer's Hex Editor
-; Copyright (C) 2025 Daniel Collins <solemnwarning@solemnwarning.net>
+; Copyright (C) 2025-2026 Daniel Collins <solemnwarning@solemnwarning.net>
 ;
 ; This program is free software; you can redistribute it and/or modify it
 ; under the terms of the GNU General Public License version 2 as published by
@@ -48,7 +48,7 @@ VIProductVersion "${PRODUCT_VERSION}"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductName" "Reverse Engineers' Hex Editor"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductVersion" "${SHORT_VERSION}"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "CompanyName" "Daniel Collins"
-VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright" "2017-2025 Daniel Collins"
+VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright" "2017-2026 Daniel Collins"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "FileDescription" "Reverse Engineers' Hex Editor"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion" "${SHORT_VERSION}"
 

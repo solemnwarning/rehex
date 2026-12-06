@@ -55,7 +55,7 @@ export REHEX_LUA_LIB_CPATH
 
 # Any embedded quotes passed to windres via -D are lost, so we need to write the version string to
 # a header and include it from the resource rather than passing it directly.
-EXTRA_APP_BUILD_COMMAND := echo '\#define SHORT_VERSION "$(VERSION)"' > res/version-defs.h
+EXTRA_APP_BUILD_COMMAND := echo \#define SHORT_VERSION "$(VERSION)" > res/version-defs.h
 VERSION_RES_DEFS :=
 
 ifneq ($(GIT_COMMIT_SHA),)

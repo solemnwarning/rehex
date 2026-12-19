@@ -470,7 +470,7 @@ class %delete wxAuiSimpleTabArt : public wxAuiTabArt
 
 class wxAuiTabCtrl : public wxControl //, public wxAuiTabContainer
 {
-    wxAuiTabCtrl(wxWindow* parent,  wxWindowID id = wxID_ANY, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxDefaultSize, long style = 0);
+    !%wxchkver_3_4_0 wxAuiTabCtrl(wxWindow* parent,  wxWindowID id = wxID_ANY, const wxPoint& pos = wxDefaultPosition, const wxSize& size = wxDefaultSize, long style = 0);
 
     void SetArtProvider(%ungc wxAuiTabArt* art);
     wxAuiTabArt* GetArtProvider() const;

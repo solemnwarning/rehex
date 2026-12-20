@@ -36,6 +36,7 @@
 #include <wx/aui/auibook.h>
 #include <wx/numdlg.h>
 #include <wx/sstream.h>
+#include <wx/version.h>
 #include <wx/wfstream.h>
 
 #include "AboutDialog.hpp"
@@ -1917,24 +1918,32 @@ void REHex::MainWindow::OnPalette(wxCommandEvent &event)
 	switch(event.GetId())
 	{
 		case ID_SYSTEM_PALETTE:
+			#if wxCHECK_VERSION(3, 3, 0)
+			wxGetApp().SetAppearance(wxApp::Appearance::System);
+			#endif
+
 			active_palette = Palette::create_system_palette();
 			break;
 			
 		case ID_LIGHT_PALETTE:
+			#if wxCHECK_VERSION(3, 3, 0)
+			wxGetApp().SetAppearance(wxApp::Appearance::Light);
+			#endif
+
 			active_palette = Palette::create_light_palette();
 			break;
 			
 		case ID_DARK_PALETTE:
+			#if wxCHECK_VERSION(3, 3, 0)
+			wxGetApp().SetAppearance(wxApp::Appearance::Dark);
+			#endif
+
 			active_palette = Palette::create_dark_palette();
 			break;
 			
 		default:
 			abort();
 	}
-	
-	#if wxCHECK_VERSION(3, 3, 0)
-	wxGetApp().SetAppearance(active_palette->get_appearance());
-	#endif
 	
 	wxCommandEvent pc_event(PALETTE_CHANGED);
 	wxGetApp().ProcessEvent(pc_event);

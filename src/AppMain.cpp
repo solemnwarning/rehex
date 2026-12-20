@@ -28,6 +28,7 @@
 #include <wx/fs_zip.h>
 #include <wx/log.h>
 #include <wx/stdpaths.h>
+#include <wx/version.h>
 #include <wx/wfstream.h>
 
 #include "App.hpp"
@@ -359,23 +360,31 @@ bool REHex::App::OnInit()
 	std::string theme = config->Read("theme", "system").ToStdString();
 	if(theme == "light")
 	{
+		#if wxCHECK_VERSION(3, 3, 0)
+		wxGetApp().SetAppearance(wxApp::Appearance::Light);
+		#endif
+
 		delete active_palette;
 		active_palette = Palette::create_light_palette();
 	}
 	else if(theme == "dark")
 	{
+		#if wxCHECK_VERSION(3, 3, 0)
+		wxGetApp().SetAppearance(wxApp::Appearance::Dark);
+		#endif
+
 		delete active_palette;
 		active_palette = Palette::create_dark_palette();
 	}
 	else /* if(theme == "system") */
 	{
+		#if wxCHECK_VERSION(3, 3, 0)
+		wxGetApp().SetAppearance(wxApp::Appearance::System);
+		#endif
+
 		delete active_palette;
 		active_palette = Palette::create_system_palette();
 	}
-	
-	#if wxCHECK_VERSION(3, 3, 0)
-	SetAppearance(active_palette->get_appearance());
-	#endif
 	
 	{
 		wxCommandEvent pc_event(PALETTE_CHANGED);

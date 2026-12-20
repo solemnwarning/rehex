@@ -33,8 +33,15 @@ bool REHex::Palette::is_colour_light(const wxColour &colour)
 
 REHex::Palette *REHex::active_palette = NULL;
 
-REHex::Palette::Palette(const std::string &name, const std::string &label, const wxColour colours[], int default_highlight_lightness):
+REHex::Palette::Palette(const std::string &name, const std::string &label, const wxColour colours[], int default_highlight_lightness
+	#if wxCHECK_VERSION(3, 3, 0)
+	, wxApp::Appearance appearance
+	#endif
+):
 	name(name), label(label), default_highlight_lightness(default_highlight_lightness)
+	#if wxCHECK_VERSION(3, 3, 0)
+	, appearance(appearance)
+	#endif
 {
 	for(int i = 0; i <= PAL_MAX; ++i)
 	{
@@ -90,6 +97,13 @@ int REHex::Palette::get_default_highlight_lightness() const
 {
 	return default_highlight_lightness;
 }
+
+#if wxCHECK_VERSION(3, 3, 0)
+wxApp::Appearance REHex::Palette::get_appearance() const
+{
+	return appearance;
+}
+#endif
 
 REHex::Palette *REHex::Palette::create_system_palette()
 {
@@ -148,7 +162,11 @@ REHex::Palette *REHex::Palette::create_system_palette()
 	
 	int default_highlight_lightness = is_colour_light(WINDOW) ? 100 : 80;
 	
-	return new Palette("system", "System colours", colours, default_highlight_lightness);
+	return new Palette("system", "System colours", colours, default_highlight_lightness
+		#if wxCHECK_VERSION(3, 3, 0)
+		, wxApp::Appearance::System
+		#endif
+	);
 }
 
 REHex::Palette *REHex::Palette::create_light_palette()
@@ -178,7 +196,11 @@ REHex::Palette *REHex::Palette::create_light_palette()
 	
 	static_assert(sizeof(colours) == sizeof(palette), "Correct number of colours for Palette");
 	
-	return new Palette("light", "Light", colours, 100);
+	return new Palette("light", "Light", colours, 100
+		#if wxCHECK_VERSION(3, 3, 0)
+		, wxApp::Appearance::Light
+		#endif
+	);
 }
 
 REHex::Palette *REHex::Palette::create_dark_palette()
@@ -208,5 +230,9 @@ REHex::Palette *REHex::Palette::create_dark_palette()
 	
 	static_assert(sizeof(colours) == sizeof(palette), "Correct number of colours for Palette");
 	
-	return new Palette("dark", "Dark", colours, 80);
+	return new Palette("dark", "Dark", colours, 80
+		#if wxCHECK_VERSION(3, 3, 0)
+		, wxApp::Appearance::Dark
+		#endif
+	);
 }

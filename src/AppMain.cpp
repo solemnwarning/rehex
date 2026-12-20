@@ -373,6 +373,10 @@ bool REHex::App::OnInit()
 		active_palette = Palette::create_system_palette();
 	}
 	
+	#if wxCHECK_VERSION(3, 3, 0)
+	SetAppearance(active_palette->get_appearance());
+	#endif
+	
 	{
 		wxCommandEvent pc_event(PALETTE_CHANGED);
 		ProcessEvent(pc_event);

@@ -19,7 +19,9 @@
 #define REHEX_PALETTE_HPP
 
 #include <string>
+#include <wx/app.h>
 #include <wx/colour.h>
+#include <wx/version.h>
 
 namespace REHex {
 	/**
@@ -85,7 +87,11 @@ namespace REHex {
 				PAL_INVALID = 9999,
 			};
 			
-			Palette(const std::string &name, const std::string &label, const wxColour colours[], int default_highlight_lightness);
+			Palette(const std::string &name, const std::string &label, const wxColour colours[], int default_highlight_lightness
+				#if wxCHECK_VERSION(3, 3, 0)
+				, wxApp::Appearance appearance
+				#endif
+			);
 			
 			/**
 			 * @brief Get the internal name of the palette.
@@ -147,6 +153,13 @@ namespace REHex {
 			
 			int get_default_highlight_lightness() const;
 			
+			#if wxCHECK_VERSION(3, 3, 0)
+			/**
+			 * @brief Get appearance for system elements when using this colour scheme.
+			*/
+			wxApp::Appearance get_appearance() const;
+			#endif
+			
 			static Palette *create_system_palette();
 			static Palette *create_light_palette();
 			static Palette *create_dark_palette();
@@ -157,6 +170,10 @@ namespace REHex {
 			
 			wxColour palette[PAL_MAX + 1];
 			int default_highlight_lightness;
+			
+			#if wxCHECK_VERSION(3, 3, 0)
+			wxApp::Appearance appearance;
+			#endif
 	};
 	
 	/**

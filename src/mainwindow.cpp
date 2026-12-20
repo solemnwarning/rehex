@@ -1932,6 +1932,10 @@ void REHex::MainWindow::OnPalette(wxCommandEvent &event)
 			abort();
 	}
 	
+	#if wxCHECK_VERSION(3, 3, 0)
+	wxGetApp().SetAppearance(active_palette->get_appearance());
+	#endif
+	
 	wxCommandEvent pc_event(PALETTE_CHANGED);
 	wxGetApp().ProcessEvent(pc_event);
 	

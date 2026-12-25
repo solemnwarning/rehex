@@ -1,6 +1,6 @@
 {
-  "name": "wxwidgets-3-2",
-  "version": "3.2.10",
+  "name": "wxwidgets32",
+  "version": "3.2.12",
   "description": [
     "Widget toolkit and tools library for creating graphical user interfaces (GUIs) for cross-platform applications. ",
     "Set WXWIDGETS_USE_STL in a custom triplet to build with the wxUSE_STL build option.",
@@ -29,16 +29,10 @@
       "name": "libiconv",
       "platform": "!windows"
     },
-    "libjpeg-turbo",
     "libpng",
-    "nanosvg",
     "opengl",
     {
       "name": "pcre2",
-      "default-features": false
-    },
-    {
-      "name": "tiff",
       "default-features": false
     },
     {

@@ -38,7 +38,12 @@
       "name": "lua-busted"
     },
     {
-      "name": "wxwidgets-3-2"
+      "name": "wxwidgets32",
+      "platform": "x86"
+    },
+    {
+      "name": "wxwidgets34",
+      "platform": "x64"
     }
   ],
   "builtin-baseline": "0a9c2fbb81bd5340c3bbc361af1212ad2bef3aa4"

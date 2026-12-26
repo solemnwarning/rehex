@@ -68,6 +68,13 @@ int main(int argc, char **argv)
 	int result = RUN_ALL_TESTS();
 
 	app->CleanUp();
+
+	/* wxAppBase::CleanUp() clears the global wxApp instance pointer stating nothing should still
+	 * be using it (in 3.4.0), however it is needed within our App::OnExit() method, so we put it
+	 * back temporarily so that the cleanup doesn't crash.
+	*/
+	wxApp::SetInstance(app);
+
 	app->OnExit();
 	
 	wxApp::SetInstance(NULL);

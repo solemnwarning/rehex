@@ -35,22 +35,22 @@
 ; whether they are architecture-independent, x86 or x64, respectively. Recent versions of Windows
 ; include a "tar" which can also read zip archives... so thats handy.
 !system "mkdir build\arch-indep build\x64 build\x86" = 0
-!system "tar -xf rehex-${SHORT_VERSION}-win-x86.zip -C build\arch-indep --strip-components=1 --exclude=*.exe" = 0
-!system "tar -xf rehex-${SHORT_VERSION}-win-x86.zip -C build\x86 --strip-components=1 --include=*.exe" = 0
-!system "tar -xf rehex-${SHORT_VERSION}-win-x64.zip -C build\x64 --strip-components=1 --include=*.exe" = 0
+!system "tar -xf rehex-${DIST_VERSION}-win-x86.zip -C build\arch-indep --strip-components=1 --exclude=*.exe" = 0
+!system "tar -xf rehex-${DIST_VERSION}-win-x86.zip -C build\x86 --strip-components=1 --include=*.exe" = 0
+!system "tar -xf rehex-${DIST_VERSION}-win-x64.zip -C build\x64 --strip-components=1 --include=*.exe" = 0
 
 ;Name and file
 Name "Reverse Engineers' Hex Editor"
-OutFile "rehex-${SHORT_VERSION}-setup.exe"
+OutFile "rehex-${DIST_VERSION}-setup.exe"
 Unicode True
 
 VIProductVersion "${PRODUCT_VERSION}"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductName" "Reverse Engineers' Hex Editor"
-VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductVersion" "${SHORT_VERSION}"
+VIAddVersionKey /LANG=${LANG_ENGLISH} "ProductVersion" "${VERSION_DESCRIPTION}"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "CompanyName" "Daniel Collins"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "LegalCopyright" "2017-2026 Daniel Collins"
 VIAddVersionKey /LANG=${LANG_ENGLISH} "FileDescription" "Reverse Engineers' Hex Editor"
-VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion" "${SHORT_VERSION}"
+VIAddVersionKey /LANG=${LANG_ENGLISH} "FileVersion" "${VERSION_DESCRIPTION}"
 
 ; We need to explicitly support newer Windows versions in the exe manifest or
 ; else Windows will lie to us about what version we are running on.
@@ -136,7 +136,7 @@ Section "Application" SecApp
 	WriteRegStr HKEY_LOCAL_MACHINE "Software\Microsoft\Windows\CurrentVersion\Uninstall\REHex" "Publisher" "Daniel Collins"
 	WriteRegStr HKEY_LOCAL_MACHINE "Software\Microsoft\Windows\CurrentVersion\Uninstall\REHex" "HelpLink" "https://github.com/solemnwarning/rehex/issues"
 	WriteRegStr HKEY_LOCAL_MACHINE "Software\Microsoft\Windows\CurrentVersion\Uninstall\REHex" "URLInfoAbout" "https://rehex.solemnwarning.net/"
-	WriteRegStr HKEY_LOCAL_MACHINE "Software\Microsoft\Windows\CurrentVersion\Uninstall\REHex" "DisplayVersion" "${LONG_VERSION}"
+	WriteRegStr HKEY_LOCAL_MACHINE "Software\Microsoft\Windows\CurrentVersion\Uninstall\REHex" "DisplayVersion" "${VERSION_DESCRIPTION}"
 	; There is no option for modifying or repairing the install
 	WriteRegDWORD HKEY_LOCAL_MACHINE "Software\Microsoft\Windows\CurrentVersion\Uninstall\REHex" "NoModify" 1
 	WriteRegDWORD HKEY_LOCAL_MACHINE "Software\Microsoft\Windows\CurrentVersion\Uninstall\REHex" "NoRepair" 1

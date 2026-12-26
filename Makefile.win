@@ -53,15 +53,13 @@ include Makefile
 REHEX_LUA_LIB_CPATH := $(shell pwd -W)/src/lua-bindings/?.$(LIB_BUILD_TYPE).$(DLL_EXT)
 export REHEX_LUA_LIB_CPATH
 
-# Any embedded quotes passed to windres via -D are lost, so we need to write the version string to
-# a header and include it from the resource rather than passing it directly.
-EXTRA_APP_BUILD_COMMAND := echo '\#define SHORT_VERSION "$(VERSION)"' > res/version-defs.h
 VERSION_RES_DEFS :=
 
-ifneq ($(GIT_COMMIT_SHA),)
-	VERSION_RES_DEFS += -DREHEX_GIT
-	VERSION_RES_DEFS += -DVERSION_WORDS=0,0,0,0
-else
+ifneq ($(VERSION),)
+	# Any embedded quotes passed to windres via -D are lost, so we need to write the version string to
+	# a header and include it from the resource rather than passing it directly.
+	EXTRA_APP_BUILD_COMMAND := echo '\#define VERSION "$(VERSION)"' > res/version-defs.h
+	
 	VERSION_WORDS := $(subst ., ,$(VERSION))
 	
 	VERSION_WORD1 = $(if $(word 1,$(VERSION_WORDS)),$(word 1,$(VERSION_WORDS)),0)
@@ -70,6 +68,17 @@ else
 	VERSION_WORD4 = $(if $(word 4,$(VERSION_WORDS)),$(word 4,$(VERSION_WORDS)),0)
 	
 	VERSION_RES_DEFS += -DVERSION_WORDS=$(VERSION_WORD1),$(VERSION_WORD2),$(VERSION_WORD3),$(VERSION_WORD4)
+else
+	ifneq ($(GIT_COMMIT_SHA),)
+		# Any embedded quotes passed to windres via -D are lost, so we need to write the version string to
+		# a header and include it from the resource rather than passing it directly.
+		EXTRA_APP_BUILD_COMMAND := echo '\#define GIT_COMMIT_SHA "$(GIT_COMMIT_SHA)"' > res/version-defs.h
+	else
+		EXTRA_APP_BUILD_COMMAND := echo '// No definitions' > res/version-defs.h
+	endif
+	
+	VERSION_RES_DEFS += -DREHEX_PRERELEASE
+	VERSION_RES_DEFS += -DVERSION_WORDS=0,0,0,0
 endif
 
 ifeq ($(BUILD_TYPE),release)
@@ -79,7 +88,16 @@ endif
 EXTRA_APP_BUILD_COMMAND += && windres $(VERSION_RES_DEFS) res/version-res.rc res/version-res.o
 EXTRA_APP_LINK_OBJS := -mwindows res/version-res.o
 
-DISTDIR ?= rehex-$(VERSION)
+ifneq ($(VERSION),)
+	DISTDIR ?= rehex-$(VERSION)
+else
+	ifneq ($(GIT_COMMIT_SHA),)
+		DISTDIR ?= rehex-$(GIT_COMMIT_SHA)
+	else
+		DISTDIR ?= rehex-unknown
+	endif
+endif
+
 
 windist: $(EXE) $(HELP_TARGET)
 	mkdir $(DISTDIR)

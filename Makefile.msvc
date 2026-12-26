@@ -68,6 +68,16 @@ DEFAULT_REHEX_LUA_LIB_TARGET    := DEFAULT_REHEX_LUA_LIB_TARGET_SKIP
 
 include Makefile
 
+ifneq ($(VERSION),)
+	DISTDIR ?= rehex-$(VERSION)
+else
+	ifneq ($(GIT_COMMIT_SHA),)
+		DISTDIR ?= rehex-$(GIT_COMMIT_SHA)
+	else
+		DISTDIR ?= rehex-unknown
+	endif
+endif
+
 .PHONY: msvc/Release/rehex.exe
 msvc/Release/rehex.exe:
 	"$(MSBUILD)" msvc/rehex.sln //t:rehex //p:Configuration="Release" //p:Platform="x86"
@@ -115,8 +125,6 @@ msvc/x64/Release/rehex_lib.dll:
 .PHONY: msvc/x64/Debug/rehex_lib.dll
 msvc/x64/Debug/rehex_lib.dll:
 	MSYS2_ARG_CONV_EXCL="*" "$(MSBUILD)" msvc\\rehex.sln /t:tools\\rehex_lib /p:Configuration="Debug" /p:Platform="x64"
-
-DISTDIR ?= rehex-$(VERSION)
 
 windist: $(EXE) $(HELP_TARGET)
 	mkdir $(DISTDIR)

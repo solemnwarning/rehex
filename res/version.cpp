@@ -1,5 +1,5 @@
 /* Reverse Engineer's Hex Editor
- * Copyright (C) 2019-2025 Daniel Collins <solemnwarning@solemnwarning.net>
+ * Copyright (C) 2019-2026 Daniel Collins <solemnwarning@solemnwarning.net>
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License version 2 as published by
@@ -21,8 +21,17 @@
 #endif
 
 extern "C" {
-	const char *REHEX_VERSION = LONG_VERSION;
-	const char *REHEX_SHORT_VERSION = SHORT_VERSION;
+	#if defined(VERSION)
+	const char *REHEX_VERSION_DESCRIPTION = "Version " VERSION;
+	const char *REHEX_VERSION_ID = VERSION;
+	#elif defined(GIT_COMMIT_SHA)
+	const char *REHEX_VERSION_DESCRIPTION = "Snapshot " GIT_COMMIT_SHA;
+	const char *REHEX_VERSION_ID = GIT_COMMIT_SHA;
+	#else
+	const char *REHEX_VERSION_DESCRIPTION = "Unknown version";
+	const char *REHEX_VERSION_ID = "unknown";
+	#endif
+	
 	const char *REHEX_BUILD_DATE = __DATE__;
 	
 	#if !defined(_WIN32) && !defined(__APPLE__)

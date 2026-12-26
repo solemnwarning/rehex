@@ -13,9 +13,9 @@ VS_VERSION_INFO VERSIONINFO
 FILEVERSION             VERSION_WORDS
 PRODUCTVERSION          VERSION_WORDS
 FILEFLAGSMASK           VS_FFI_FILEFLAGSMASK
-#if defined(REHEX_GIT) && !defined(REHEX_RELEASE)
+#if defined(REHEX_PRERELEASE) && !defined(REHEX_RELEASE)
 FILEFLAGS               VS_FF_DEBUG | VS_FF_PRERELEASE
-#elif defined(REHEX_GIT)
+#elif defined(REHEX_PRERELEASE)
 FILEFLAGS               VS_FF_PRERELEASE
 #elif !defined(REHEX_RELEASE)
 FILEFLAGS               VS_FF_DEBUG
@@ -29,16 +29,28 @@ BEGIN
 	BLOCK "StringFileInfo"
 	BEGIN
 		BLOCK "040904b0"
-        BEGIN
+		BEGIN
 		VALUE "CompanyName",      "Daniel Collins"
 		VALUE "FileDescription",  "Reverse Engineers' Hex Editor"
-		VALUE "FileVersion",      SHORT_VERSION
+#if defined(VERSION)
+		VALUE "FileVersion", VERSION
+#elif defined(GIT_COMMIT_SHA)
+		VALUE "FileVersion", GIT_COMMIT_SHA
+#else
+		VALUE "FileVersion", "unknown"
+#endif
 		VALUE "InternalName",     "rehex"
 		VALUE "LegalCopyright",   "(C) 2017-2026 Daniel Collins"
 		VALUE "OriginalFilename", "rehex.exe"
 		VALUE "ProductName",      "Reverse Engineers' Hex Editor"
-		VALUE "ProductVersion",   SHORT_VERSION
-        END
+#if defined(VERSION)
+		VALUE "ProductVersion", VERSION
+#elif defined(GIT_COMMIT_SHA)
+		VALUE "ProductVersion", GIT_COMMIT_SHA
+#else
+		VALUE "ProductVersion", "unknown"
+#endif
+		END
 	END
 	BLOCK "VarFileInfo"
 	BEGIN

@@ -22,8 +22,8 @@
 extern "C" {
 #endif
 
-extern const char *REHEX_VERSION;
-extern const char *REHEX_SHORT_VERSION;
+extern const char *REHEX_VERSION_ID;
+extern const char *REHEX_VERSION_DESCRIPTION;
 extern const char *REHEX_BUILD_DATE;
 
 #if !defined(_WIN32) && !defined(__APPLE__)

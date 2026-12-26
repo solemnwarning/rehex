@@ -1,22 +1,41 @@
 @echo off
 
-rem This script is CALLed by other batch scripts on Windows to get the REHex version.
-rem In releases, this should be replaced with a static script like the following:
+rem Batch file used to get the version information during a build.
+rem After returning, ONE OF the following variables MAY be set:
 rem
-rem set LONG_VERSION=Version 1.2.3
-rem set SHORT_VERSION=1.2.3
-rem set VERSION_WORDS=1,2,3,0
+rem VERSION         - Tagged release version being built, in x.x.x format.
+rem GIT_COMMIT_SHA  - Git commit hash being built.
+rem
+rem The following variables will always be set on success:
+rem
+rem VERSION_WORDS   - Version number encoded for a version record.
 
-pushd %~dp0
-cd ..
+if exist %~dp0\..\VERSION.bat (
+	rem There is a VERSION.bat, we are part of a dist tarball.
+	
+	call %~dp0\..\VERSION.bat
+	if %errorlevel% neq 0 exit /b %errorlevel%
+) else (
+	rem Check for .git so we can fall back to "Unknown version" if it doesn't.
+	
+	if exist %~dp0\..\.git\ (
+		pushd %~dp0
+		cd ..
+		
+		for /f "delims=" %%i in ('git log -1 "--format=%%H"') do set GIT_COMMIT_SHA=%%i
+		if %errorlevel% neq 0 exit /b %errorlevel%
+		
+		popd
+	)
+)
 
-for /f "delims=" %%i in ('git log -1 "--format=%%H"') do set GIT_COMMIT_SHA=%%i
-if %errorlevel% neq 0 exit /b %errorlevel%
-
-set LONG_VERSION=Snapshot %GIT_COMMIT_SHA%
-set SHORT_VERSION=%GIT_COMMIT_SHA%
-set VERSION_WORDS=0,0,0,0
-
-popd
+if NOT "%VERSION%"=="" (
+	rem This is a tagged release.
+	rem Set VERSION_WORDS to VERSION with the dots substituted for commas and an extra ,0 on the end.
+	set VERSION_WORDS=%VERSION:.=,%,0
+) else (
+	rem This is a Git snapshot (probably).
+	set VERSION_WORDS=0,0,0,0
+)
 
 exit /b 0

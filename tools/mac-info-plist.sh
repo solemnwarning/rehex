@@ -2,11 +2,11 @@
 
 # The bundle version fields expect a numeric version with three components, so
 # we set it to "0.0.0" for Git snapshot builds.
-if [ -n "$GIT_COMMIT_SHA" ]
+if [ -n "$VERSION" ]
 then
-	bundle_version=0.0.0
-else
 	bundle_version=$VERSION
+else
+	bundle_version=0.0.0
 fi
 
 cat << EOF

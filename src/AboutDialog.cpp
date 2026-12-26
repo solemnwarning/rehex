@@ -50,7 +50,7 @@ REHex::AboutDialog::AboutDialog(wxWindow *parent, wxWindowID id):
 		wxBoxSizer *right_sizer = new wxBoxSizer(wxVERTICAL);
 		
 		right_sizer->Add(new wxStaticText(this, wxID_ANY, "Reverse Engineers' Hex Editor"));
-		right_sizer->Add(new wxStaticText(this, wxID_ANY, REHEX_VERSION));
+		right_sizer->Add(new wxStaticText(this, wxID_ANY, REHEX_VERSION_DESCRIPTION));
 		right_sizer->Add(new wxStaticText(this, wxID_ANY, std::string("Built on ") + REHEX_BUILD_DATE));
 		
 		right_sizer->Add(new wxStaticText(this, wxID_ANY, L"Copyright \u00A9 2017-2026 Daniel Collins"),

@@ -116,7 +116,7 @@ std::string REHex::get_ipc_service()
 {
 	#if defined(_WIN32)
 	/* DDE service name on Windows */
-	return std::string("rehex_") + REHEX_SHORT_VERSION;
+	return std::string("rehex_") + REHEX_VERSION_ID;
 	
 	#elif defined(__APPLE__)
 	/* Socket under ~/Library/Application Support/rehex/ on macOS. */
@@ -124,7 +124,7 @@ std::string REHex::get_ipc_service()
 	char *HOME = getenv("HOME");
 	if(HOME != NULL && strcmp(HOME, "") != 0)
 	{
-		return std::string(HOME) + "/Library/Application Support/rehex/rehex_" + REHEX_SHORT_VERSION + ".sock";
+		return std::string(HOME) + "/Library/Application Support/rehex/rehex_" + REHEX_VERSION_ID + ".sock";
 	}
 	
 	throw std::runtime_error("HOME environment variable not set");
@@ -135,13 +135,13 @@ std::string REHex::get_ipc_service()
 	char *XDG_RUNTIME_DIR = getenv("XDG_RUNTIME_DIR");
 	if(XDG_RUNTIME_DIR != NULL && strcmp(XDG_RUNTIME_DIR, "") != 0)
 	{
-		return std::string(XDG_RUNTIME_DIR) + "/rehex_" + REHEX_SHORT_VERSION + ".sock";
+		return std::string(XDG_RUNTIME_DIR) + "/rehex_" + REHEX_VERSION_ID + ".sock";
 	}
 	
 	char *HOME = getenv("HOME");
 	if(HOME != NULL && strcmp(HOME, "") != 0)
 	{
-		return std::string(HOME) + "/.rehex_" + REHEX_SHORT_VERSION + ".sock";
+		return std::string(HOME) + "/.rehex_" + REHEX_VERSION_ID + ".sock";
 	}
 	
 	throw std::runtime_error("XDG_RUNTIME_DIR/HOME environment variable not set");

@@ -191,27 +191,36 @@ ifeq ($(need_compiler_flags),1)
 	LDLIBS += $(call config-test-flag,tools/config-test-iconv.cpp,-liconv)
 endif
 
-# Define this for releases
-# NOTE: This *MUST* be of the form a.b.c where each component is an integer to fit the format of
-# macOS version numbers and Windows version info resources.
-# VERSION := x
+# VERSION.mk is produced when tagging a release or generating a dist tarball.
+# If present, ONE of the following variables will be defined:
+#
+# VERSION        - Release version number in x.x.x format.
+# GIT_COMMIT_SHA - Git commit hash of dist tarball.
+#
+# The following additional variable will also be defined by VERSION.mk:
+#
+# DIST_TIMESTAMP - Timestamp to use for dist tarball contents.
+
+-include VERSION.mk
 
 ifdef VERSION
-	LONG_VERSION := Version $(VERSION)
+	VERSION_DEF := -DVERSION='"$(VERSION)"'
+	DIST_VERSION := $(VERSION)
 else
-	# Check if we are actually in a git checkout before trying to get the
-	# commit hash with `git log`, else we blow up in a git-archive export.
-	
-	ifneq ($(wildcard .git/*),)
-		GIT_COMMIT_SHA ?= $(call shell-or-die,git log -1 --format="%H")
+	ifdef GIT_COMMIT_SHA
+		VERSION_DEF := -DGIT_COMMIT_SHA='"$(GIT_COMMIT_SHA)"'
+		DIST_VERSION := $(GIT_COMMIT_SHA)
 	else
-		GIT_COMMIT_SHA ?= UNKNOWN
+		ifneq ($(wildcard .git/*),)
+			GIT_COMMIT_SHA  ?= $(call shell-or-die,git log -1 --format="%H")
+			GIT_COMMIT_TIME ?= $(call shell-or-die,git log -1 --format="%ct")
+			
+			VERSION_DEF := -DGIT_COMMIT_SHA='"$(GIT_COMMIT_SHA)"'
+			
+			DIST_VERSION   := $(GIT_COMMIT_SHA)
+			DIST_TIMESTAMP := $(GIT_COMMIT_TIME)
+		endif
 	endif
-	
-	GIT_COMMIT_TIME ?= $(call shell-or-die,git log -1 --format="%ct")
-	
-	VERSION      := $(GIT_COMMIT_SHA)
-	LONG_VERSION := Snapshot $(GIT_COMMIT_SHA)
 endif
 
 DEPDIR := .d
@@ -560,17 +569,17 @@ APP_OBJS := \
 
 $(DEFAULT_RELEASE_EXE_TARGET): $(APP_OBJS) $(GTKCONFIG_EXE)
 	$(EXTRA_APP_BUILD_COMMAND)
-	$(CXX) $(BASE_CXXFLAGS) $(RELEASE_CFLAGS) $(CXXFLAGS) -DLONG_VERSION='"$(LONG_VERSION)"' -DSHORT_VERSION='"$(VERSION)"' -DLIBDIR='"$(libdir)"' -DDATADIR='"$(datadir)"' -c -o res/version.o res/version.cpp
+	$(CXX) $(BASE_CXXFLAGS) $(RELEASE_CFLAGS) $(CXXFLAGS) $(VERSION_DEF) -DLIBDIR='"$(libdir)"' -DDATADIR='"$(datadir)"' -c -o res/version.o res/version.cpp
 	$(CXX) $(BASE_CXXFLAGS) $(RELEASE_CFLAGS) $(CXXFLAGS) -o $@ $(APP_OBJS) $(EXTRA_APP_LINK_OBJS) res/version.o $(LDFLAGS) $(LDLIBS)
 
 $(DEFAULT_DEBUG_EXE_TARGET): $(APP_OBJS) $(GTKCONFIG_EXE)
 	$(EXTRA_APP_BUILD_COMMAND)
-	$(CXX) $(BASE_CXXFLAGS) $(DEBUG_CFLAGS) $(CXXFLAGS) -DLONG_VERSION='"$(LONG_VERSION)"' -DSHORT_VERSION='"$(VERSION)"' -DLIBDIR='"$(libdir)"' -DDATADIR='"$(datadir)"' -c -o res/version.o res/version.cpp
+	$(CXX) $(BASE_CXXFLAGS) $(DEBUG_CFLAGS) $(CXXFLAGS) $(VERSION_DEF) -DLIBDIR='"$(libdir)"' -DDATADIR='"$(datadir)"' -c -o res/version.o res/version.cpp
 	$(CXX) $(BASE_CXXFLAGS) $(DEBUG_CFLAGS) $(CXXFLAGS) -o $@ $(APP_OBJS) $(EXTRA_APP_LINK_OBJS) res/version.o $(LDFLAGS) $(LDLIBS)
 
 $(DEFAULT_PROFILE_EXE_TARGET): $(APP_OBJS) $(GTKCONFIG_EXE)
 	$(EXTRA_APP_BUILD_COMMAND)
-	$(CXX) $(BASE_CXXFLAGS) $(PROFILE_CFLAGS) $(CXXFLAGS) -DLONG_VERSION='"$(LONG_VERSION)"' -DSHORT_VERSION='"$(VERSION)"' -DLIBDIR='"$(libdir)"' -DDATADIR='"$(datadir)"' -c -o res/version.o res/version.cpp
+	$(CXX) $(BASE_CXXFLAGS) $(PROFILE_CFLAGS) $(CXXFLAGS) $(VERSION_DEF) -DLIBDIR='"$(libdir)"' -DDATADIR='"$(datadir)"' -c -o res/version.o res/version.cpp
 	$(CXX) $(BASE_CXXFLAGS) $(PROFILE_CFLAGS) $(CXXFLAGS) -o $@ $(APP_OBJS) $(EXTRA_APP_LINK_OBJS) res/version.o $(LDFLAGS) $(LDLIBS)
 
 TEST_OBJS := \
@@ -753,11 +762,11 @@ TEST_OBJS := \
 	$(EXTRA_TEST_OBJS)
 
 $(DEFAULT_RELEASE_TEST_EXE_TARGET): $(TEST_OBJS) $(GTKCONFIG_EXE)
-	$(CXX) $(BASE_CXXFLAGS) $(RELEASE_CFLAGS) $(CXXFLAGS) -DLONG_VERSION='"$(LONG_VERSION)"' -DSHORT_VERSION='"$(VERSION)"' -DLIBDIR='"$(libdir)"' -DDATADIR='"$(datadir)"' -c -o res/version.o res/version.cpp
+	$(CXX) $(BASE_CXXFLAGS) $(RELEASE_CFLAGS) $(CXXFLAGS) $(VERSION_DEF) -DLIBDIR='"$(libdir)"' -DDATADIR='"$(datadir)"' -c -o res/version.o res/version.cpp
 	$(CXX) $(BASE_CXXFLAGS) $(RELEASE_CFLAGS) $(CXXFLAGS) -o $@ $(TEST_OBJS) res/version.o $(LDFLAGS) $(LDLIBS)
 
 $(DEFAULT_DEBUG_TEST_EXE_TARGET): $(TEST_OBJS) $(GTKCONFIG_EXE)
-	$(CXX) $(BASE_CXXFLAGS) $(DEBUG_CFLAGS) $(CXXFLAGS) -DLONG_VERSION='"$(LONG_VERSION)"' -DSHORT_VERSION='"$(VERSION)"' -DLIBDIR='"$(libdir)"' -DDATADIR='"$(datadir)"' -c -o res/version.o res/version.cpp
+	$(CXX) $(BASE_CXXFLAGS) $(DEBUG_CFLAGS) $(CXXFLAGS) $(VERSION_DEF) -DLIBDIR='"$(libdir)"' -DDATADIR='"$(datadir)"' -c -o res/version.o res/version.cpp
 	$(CXX) $(BASE_CXXFLAGS) $(DEBUG_CFLAGS) $(CXXFLAGS) -o $@ $(TEST_OBJS) res/version.o $(LDFLAGS) $(LDLIBS)
 
 $(EMBED_EXE): tools/embed.cpp
@@ -1078,29 +1087,39 @@ uninstall:
 
 .PHONY: dist
 dist:
-	rm -rf rehex-$(VERSION) rehex-$(VERSION).tar
-	mkdir rehex-$(VERSION)/
+ifeq ($(DIST_VERSION),)
+	$(error The 'dist' target can only be used from a Git clone or previously-made dist tarball)
+endif
+	
+	rm -rf rehex-$(DIST_VERSION) rehex-$(DIST_VERSION).tar.gz
+	mkdir rehex-$(DIST_VERSION)/
 	
 ifneq ("$(wildcard MANIFEST)","")
 	# Running from a dist tarball, ship anything in the MANIFEST
-	xargs cp --parents -t rehex-$(VERSION)/ < MANIFEST
+	xargs cp --parents -t rehex-$(DIST_VERSION)/ < MANIFEST
 else
 	# Running from the git tree, ship any checked in files
-	(git ls-files && echo MANIFEST) | LC_ALL=C sort > rehex-$(VERSION)/MANIFEST
-	git ls-files | xargs cp --parents -t rehex-$(VERSION)/
-	
-	# Inline any references to the HEAD commit sha/timestamp
-	sed -i -e "s|\$$(GIT_COMMIT_SHA)|$(GIT_COMMIT_SHA)|g" rehex-$(VERSION)/Makefile
-	sed -i -e "s|\$$(GIT_COMMIT_TIME)|$(GIT_COMMIT_TIME)|g" rehex-$(VERSION)/Makefile
+	(git ls-files && echo MANIFEST && echo VERSION.mk && echo VERSION.bat) | LC_ALL=C sort > rehex-$(DIST_VERSION)/MANIFEST
+	git ls-files | xargs cp --parents -t rehex-$(DIST_VERSION)/
 endif
 	
+ifneq ($(VERSION),)
+	echo "VERSION := $(VERSION)" > "rehex-$(DIST_VERSION)/VERSION.mk"
+	printf '@ECHO OFF\r\nSET VERSION=%s\r\n' "$(VERSION)" > "rehex-$(DIST_VERSION)/VERSION.bat"
+else
+	echo "GIT_COMMIT_SHA := $(GIT_COMMIT_SHA)" > "rehex-$(DIST_VERSION)/VERSION.mk"
+	printf '@ECHO OFF\r\nSET GIT_COMMIT_SHA=%s\r\n' "$(GIT_COMMIT_SHA)" > "rehex-$(DIST_VERSION)/VERSION.bat"
+endif
+	
+	echo "DIST_TIMESTAMP := $(DIST_TIMESTAMP)" >> "rehex-$(DIST_VERSION)/VERSION.mk"
+	
 	# Generate reproducible tarball. All files use git commit timestamp.
-	find rehex-$(VERSION) -print0 | \
+	find rehex-$(DIST_VERSION) -print0 | \
 		LC_ALL=C sort -z | \
 		tar \
 			--format=ustar \
-			--mtime=@$(GIT_COMMIT_TIME) \
+			--mtime=@$(DIST_TIMESTAMP) \
 			--owner=0 --group=0 --numeric-owner \
 			--no-recursion --null  -T - \
 			-cf - | \
-		gzip -9n - > rehex-$(VERSION).tar.gz
+		gzip -9n - > rehex-$(DIST_VERSION).tar.gz

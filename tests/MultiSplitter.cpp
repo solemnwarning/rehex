@@ -1,5 +1,5 @@
 /* Reverse Engineer's Hex Editor
- * Copyright (C) 2025 Daniel Collins <solemnwarning@solemnwarning.net>
+ * Copyright (C) 2025-2026 Daniel Collins <solemnwarning@solemnwarning.net>
  *
  * This program is free software; you can redistribute it and/or modify it
  * under the terms of the GNU General Public License version 2 as published by
@@ -22,6 +22,7 @@
 #include <wx/frame.h>
 #include <wx/panel.h>
 
+#include "testutil.hpp"
 #include "../src/MultiSplitter.hpp"
 
 using namespace REHex;
@@ -29,7 +30,7 @@ using namespace REHex;
 class MultiSplitterTest: public ::testing::Test
 {
 protected:
-	wxFrame *m_frame;
+	AutoFrame m_frame;
 
 	MultiSplitter *m_splitter;
 
@@ -45,10 +46,9 @@ public:
 	virtual ~MultiSplitterTest();
 };
 
-MultiSplitterTest::MultiSplitterTest()
+MultiSplitterTest::MultiSplitterTest():
+	m_frame(NULL, wxID_ANY, "MultiSplitter test")
 {
-	m_frame = new wxFrame(NULL, wxID_ANY, "MultiSplitter test");
-
 	m_splitter = new MultiSplitter(m_frame);
 	m_splitter->SetClientSize(1024, 768);
 	

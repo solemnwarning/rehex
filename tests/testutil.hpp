@@ -25,6 +25,7 @@
 #include <string>
 #include <thread>
 #include <vector>
+#include <wx/app.h>
 #include <wx/frame.h>
 
 #include "../src/ThreadPool.hpp"
@@ -126,6 +127,7 @@ class AutoFrame
 		~AutoFrame()
 		{
 			frame->Destroy();
+			wxTheApp->ProcessIdle();
 		}
 		
 		operator wxFrame*()

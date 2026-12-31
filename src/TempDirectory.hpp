@@ -37,6 +37,12 @@ namespace REHex
 		public:
 			TempDirectory();
 			~TempDirectory();
+
+			TempDirectory(const TempDirectory&) = delete;
+			TempDirectory &operator=(const TempDirectory&) = delete;
+
+			TempDirectory(TempDirectory&&) = delete;
+			TempDirectory &operator=(TempDirectory&&) = delete;
 			
 			/**
 			 * @brief Get the path to the created directory, with trailing slash.

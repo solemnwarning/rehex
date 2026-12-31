@@ -2428,7 +2428,10 @@ void REHex::Document::save_metadata_for(const std::string &filename)
 			/* We managed to save the rehex-meta alongside the actual file, delete any
 			 * file within the application sandbox.
 			*/
-			wxRemoveFile(fn.GetFullPath());
+			if(fn.FileExists())
+			{
+				wxRemoveFile(fn.GetFullPath());
+			}
 		}
 		else if(wxDirExists(sandbox))
 		{
